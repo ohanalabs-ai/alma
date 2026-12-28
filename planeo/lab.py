@@ -87,10 +87,15 @@ class Lab:
         return path
 
     def init(self):
+        # Keep the pilot's socket private and short on both macOS and Linux.
+        # hc also binds a holder socket with an eight-character identifier.
+        socket = self.root / "hc.sock"
+        require(len(os.fsencode(socket.with_suffix(".holder.00000000.sock"))) <= 103,
+                'Herdr needs a shorter socket path. Set PLANEO_HOME to a new short path such as "$HOME/.pa".')
         self.root.mkdir(mode=0o700, parents=True, exist_ok=False)
         conf = self.home / ".config/herdr-core"
         conf.mkdir(parents=True)
-        (conf/"config.toml").write_text("notes = false\n")
+        (conf/"config.toml").write_text("notes = false\nsocket = " + json.dumps(str(socket),ensure_ascii=False) + "\n")
         (self.root/"sheepdog.toml").write_text('[herdr]\nbackend="hc"\n[web]\nshell=false\nfiles=false\n')
         (self.root/"empty.env").touch()
         tag = secrets.token_hex(12)

@@ -20,6 +20,21 @@ bash planeo/start.sh
 
 For an extracted ZIP skip the clone and enter its top directory. Add `--check` to build and validate without opening a window. Default state lives in `~/.planeo-alma`. For a second isolated rehearsal export a new short absolute `PLANEO_HOME` before launch. Pass `--root "$PLANEO_HOME"` before any lab subcommand when using this override. To open through the existing Legion page, launch a locally configured normal Alma using the same binary with `ALMA_PLANEO_HOME` set to the pilot root and `PLANEO_KIT` set to the absolute kit directory. Only use one pilot window at a time.
 
+## If the ZIP or launcher seems stuck
+
+The ZIP contains source code. If the full archive stalls, fetch just the two directories needed for this pilot with Git. Run these commands from a folder where `alma-pilot` does not already exist.
+
+```bash
+git clone --filter=blob:none --sparse --depth 1 -b planeo/herdr-pilot https://github.com/ohanalabs-ai/alma.git alma-pilot
+cd alma-pilot
+git sparse-checkout set desktop-native planeo
+bash planeo/start.sh --check
+```
+
+The check creates or resumes the local rehearsal and builds the binary. It exits after validating the terminals and worktrees. The Herdr sessions remain available. On first launch Go may download the toolchain and compile dependencies for several minutes. The launcher prints each stage and the packages being built. Run `bash planeo/start.sh` to open the window. That command stays in the foreground until you close the desktop.
+
+If a previous attempt failed with a socket path error or a missing pilot.json, leave the old files intact. Choose a **new**, short private state location with `export PLANEO_HOME="$HOME/.pa"` before running either command. Keep the same setting in later shells to reopen that rehearsal. New profiles use a short private Herdr socket. Existing profiles retain their original connection settings.
+
 ## Five-minute partner exercise
 
 1. Select **Check workload readiness** in demo-website. Confirm the terminal changes to vote-k8s. Press **git status**, **Send**, then **Confirm**. A real command runs against a disposable worktree. The UI exposes the tail of an attributed terminal and single-line input. Use attach for interactive prompts and full scrollback.
