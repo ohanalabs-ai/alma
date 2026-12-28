@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Planeo-Alma-Desktop-fixed.zip",
+    "path": "Planeo-Alma-Desktop-fixed.zip",
+    "size": 43368962,
+    "sha256": "987dcd8913bfba135730dc524512a9137d4183b810e65216a4b9ce7b546b1f60",
+    "entries": 5427,
+    "repo": "ohanalabs-ai/alma",
+    "description": "Recommended desktop source, with launch progress and the socket path fix. Commit 560e679b8."
+  },
+  {
+    "name": "Planeo-Alma-Desktop.zip",
+    "path": "Planeo-Alma-Desktop.zip",
+    "size": 43368962,
+    "sha256": "987dcd8913bfba135730dc524512a9137d4183b810e65216a4b9ce7b546b1f60",
+    "entries": 5427,
+    "repo": "ohanalabs-ai/alma",
+    "description": "Same bytes as the fixed desktop ZIP, retained under both original names."
+  },
+  {
+    "name": "Planeo-Alma.zip",
+    "path": "Planeo-Alma.zip",
+    "size": 136070761,
+    "sha256": "e574582bb1e32aad41a89da6076c206ccc3606b54ac1606f049f734270bdb505",
+    "entries": 17328,
+    "repo": "ohanalabs-ai/alma",
+    "description": "Earlier full fork snapshot at 2741853. This predates the desktop launcher fix.",
+    "parts": [
+      {
+        "name": "Planeo-Alma.zip.part01",
+        "sha256": "0c38e8efd409b50c9aaab519c2590419420d46f2a73e64f7a2eadb3d46e08bd5",
+        "size": 50331648
+      },
+      {
+        "name": "Planeo-Alma.zip.part02",
+        "sha256": "c992e2dc444b3f60155d0f9df1b625acd9b7ed8709e0363a6e977ba5123c4347",
+        "size": 50331648
+      },
+      {
+        "name": "Planeo-Alma.zip.part03",
+        "sha256": "8b9358d65aca7ffbdbfd86ca0a5a5280de11a31f7837a4583f9d5e5b0403ffa9",
+        "size": 35407465
+      }
+    ]
+  },
+  {
+    "name": "Planeo-Labs.zip",
+    "path": "Planeo-Labs.zip",
+    "size": 2065844,
+    "sha256": "59e6be7f068c7372ccb4d4e8d6e9aeed5e2d689efbaa072ffc1925bebb1f328f",
+    "entries": 170,
+    "repo": "planeodev/desktop-user-experience",
+    "description": "Operator experiments, kind manifests, transport, receipts and evaluation scripts."
+  },
+  {
+    "name": "Planeo-Remote-Skill.zip",
+    "path": "Planeo-Remote-Skill.zip",
+    "size": 3851,
+    "sha256": "636946db28736c48847779572d9f6c6cd42c17d5da03aa848b7148d8fb3aedf3",
+    "entries": 4,
+    "repo": "planeodev/desktop-user-experience",
+    "description": "Small remote skill client handoff."
+  },
+  {
+    "name": "Planeo-Review.zip",
+    "path": "Planeo-Review.zip",
+    "size": 31232150,
+    "sha256": "94f0e417c2f289f47c52a05645d75a24613602a0724d0e8834d90c7165739c7a",
+    "entries": 455,
+    "repo": "planeodev/desktop-user-experience",
+    "description": "Decision lab with the three trials, screenshots, customer interviews, Herdr and Archify."
+  }
+]
