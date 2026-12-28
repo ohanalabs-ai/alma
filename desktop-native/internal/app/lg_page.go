@@ -29,6 +29,8 @@ import (
 	"github.com/yetone/alma/desktop-native/internal/theme"
 )
 
+var plLegionButton func(*ui.Context)
+
 const lgRoute = "/agents/legion"
 
 var (
@@ -829,6 +831,9 @@ func (a *App) lgHeader(c *ui.Context, p *theme.Palette) {
 		return
 	}
 	ui.Row(c.Key("lg-head")).Height(39).Shrink(0).AlignItems(ui.Center).Gap(6.5).PaddingStart(16).PaddingEnd(18).Children(func() {
+		if plLegionButton != nil && st.host == "" {
+			plLegionButton(c)
+		}
 		sw := ui.ButtonBase(c.Key("lg-switch")).MinWidth(0).Shrink(1).Padding(3.25, 6.5).Gap(4.875).Radius(radiusMd).
 			AlignItems(ui.Center).Label(i18n.T("legion.switch", "Switch squad"))
 		if sw.Hovered() || st.switcher {
