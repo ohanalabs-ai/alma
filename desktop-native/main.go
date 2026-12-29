@@ -41,6 +41,12 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == herdr.SlVDProbeArg {
 		os.Exit(herdr.SlVDProbeMain(os.Stdout)) // the helper's look at the displays
 	}
+	if len(os.Args) == 3 && os.Args[1] == "--planeo" {
+		if err := app.PlaneoLaunch(os.Args[2]); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if len(os.Args) > 1 && os.Args[1] == "--self-test" {
 		os.Exit(selfTest(os.Args[2:])) // selftest.go
 	}
